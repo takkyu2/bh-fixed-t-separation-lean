@@ -1,0 +1,784 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Strict Separation of Superfluid Stiffness and Macroscopic Exchange Cycles at Fixed Temperature in the Three-Dimensional Bose–Hubbard Model",
+    "description": "We study the standard single-orbital nearest-neighbor soft-core Bose–Hubbard model H_phys = -t ∑_{⟨x,y⟩} (b†_x b_y + b†_y b_x) + (U/2) ∑_x n_x(n_x - 1) (t > 0) on every periodic simple cubic torus Λ_L = (ℤ/Lℤ)³ of arbitrary integer side length L ≥ 3 in the canonical ensemble at unit filling (N = V = L³, no local occupation cutoff, no parity restriction on L, and no external bath). Working in hopping units, we fix a sufficiently large dimensionless inverse temperature v = βt > 0 and sweep only the dimensionless on-site repulsion g = U/t ≥ 0 (with superexchange time s = 2v/g when g > 0). In the canonical labeled path-integral Gibbs law, write Y_L = E[W_i²] / (v L) = L² F''_{i,L}(0) / L³ for the helicity modulus (superfluid stiffness in hopping units), P_{2,L} for the probability that two distinct uniformly sampled particle labels lie in the same permutation cycle, T_{k,L} for the expected fraction of particles belonging to cycles of length strictly greater than k, I_L = E[∑_C W_{C,i}²] for the individual-cycle squared winding moment, and J_L = E[∑_{C≠D} W_{C,i} W_{D,i}] for the ordered inter-cycle cross-winding moment (satisfying I_L + J_L = E[W_i²]). All thermodynamic limits fix (v, g) first and take all integers L → ∞; iterated infinite-cycle fractions θ_±(v, g) = inf_k limsup/liminf_L T_{k,L} send the length cutoff k → ∞ only afterward. Adapting weak-coupling canonical stiffness bounds from cubic-bose-hubbard-bec-lean, strong-coupling canonical path-integral and winding infrastructure from mott-winding-lean, and Poisson–Dirichlet stick-breaking combinatorics from interchange-pd3-lean, this formalization proves 39 registered comparison theorems in the Sweep namespace (together with four verified synthesis theorems in Solution's dependency closure): (1) Strict fixed-temperature endpoint separation (fixed_temperature, three_phases, ordinary_separation, cooling, nonanalytic_edges): there exist universal constants σ ≥ 2048, G ≥ 10^19, and v_0 ≥ 2^45 such that for every fixed v ≥ v_0 and every spatial axis i, 0 ≤ u_Y ≤ sup{g ≥ 0 : Y_+ > 0} ≤ 10^19 ≤ G < 2v/σ ≤ u_P ≤ sup{g ≥ 0 : P_- > 0} ≤ u_θ = sup{g ≥ 0 : θ_+ > 0} ≤ 2v / log(9/7), where u_Y, u_P, and u_θ restrict to points possessing strictly positive ordinary thermodynamic limits (and in physical units t · sup{Y_+ > 0} < t · u_P for all t > 0); the ratio of pair and stiffness upper endpoints diverges as v → ∞; and Y_+, P_-, and θ_+ are each nonanalytic in g at the supremum of their own positive set. (2) Three certified regimes along one fixed-temperature sweep (ideal_endpoint, weak_phase, strong_phase, logarithmic, ordinary_separation): at g = 0, Y_L → 2θ, P_{2,L} → θ²/2, I_L/L → 2vθ, and J_L = 0 for every L with θ ∈ [31/32, 1) evaluated by the three-dimensional heat-kernel series; on the sliding weak-coupling interval [2^18/v, 2^-26] (and uniformly on [2^-27, 2^-26] for all L ≥ 3), Y_L ≥ 161/100; for all v ≥ 1 and g ≥ 10^19, the one-body correlation and Y_L decay exponentially in distance and L, every fixed cutoff k has an ordinary limit lim_L T_{k,L} converging as k → ∞ to θ = θ_- = θ_+, and finite-cutoff fractions concentrate in variance; throughout the intermediate strong-coupling normal exchange-cycle interval G ≤ g ≤ 2v/σ, Y_L → 0 while θ ∈ [31/32, 1), P_{2,L} → θ²/2 ≥ 961/2048, moving-cutoff fractions above any k_L → ∞ with k_L / L³ → 0 converge to θ in every positive L^p moment (uniformly T_{k,L} = max(θ - k/V, 0) + o(1) as k, L → ∞), expected cycle counts in (aV, bV] converge to log(b/a), finite-sample successor permutations converge to θ^r / r!, and the ranked normalized cycle lengths converge weakly in every ℓ^p (1 < p < ∞) to θ · PD(1); and for g ≥ 2v / log(9/7), Y_L → 0, θ_± = 0, T_{k,L} ≤ B exp(-b k), P_{2,L} = O(1/V), and for L ≥ 19 both I_L and E[W_i²] decay exponentially in L. (3) Individual-cycle winding profile and counterflow cancellation (individual_winding, finite_cycles, short_winding, opposite_winding, macroscopic_winding, winding_probability, leg_moment, subballistic_winding, current_bound, current_laplace, winding_exponent, winding_square, winding_localization, winding_linear, winding_limit): throughout a temperature-independent strong-exchange wedge g ≥ G, 2v/g ≥ σ, at every fixed (v, g) there exists an isotropic finite coefficient κ ≥ c(2v/g) > 0 such that along all integer L → ∞ and all three axes, I_L/L → κ, J_L/L → -κ, (I_L - J_L)/(v L) → 2κ/v ≥ 4c/g, while E[W_i²] ≤ A exp(-L); all non-negligible squared winding resides on macroscopic cycles (with the auxiliary verified theorem Sweep.winding_profile showing uniform convergence of macroI / L to κ max(1 - ρ/θ, 0)² for 0 ≤ ρ ≤ 1), the second moment I2_L has growth exponent 2, and exact-cancellation histories with simultaneous positive and negative winding cycles carry all of I_L up to an exponentially small error. (4) Relative measure and cooling asymptotics (normal_intervals, common_mass, logarithmic_mass, plus verified auxiliary theorems single_sweep, full_result, full_cooling): the measurable normal exchange set fills [0, 2v/σ] with relative Lebesgue measure tending to 1 as v → ∞, and for any tolerance η > 0, raising (G, σ) forces θ ≥ 1 - η and P_- ≥ 1/2 - η. Uniqueness of transition points, exclusion of re-entrance, exact location of the first vanishing point from g = 0, specific moderate-temperature transitions (such as v = 4), and conditioning on exact integer cycle lengths remain open and are outside the claims. All 39 comparison targets in Sweep are proved from first principles in Lean 4.36.0 using only propext, Classical.choice, and Quot.sound, and were verified on x86_64 Linux by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Macroscopic Cycle Winding and Exponential Counterflow Cancellation in the Three-Dimensional Bose–Hubbard Mott Insulator",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "paper",
+      "relationship": "adapts",
+      "id": "https://doi.org/10.5281/zenodo.25613873",
+      "location": "Companion Lean 4 formalization mott-winding-lean (Zenodo 10.5281/zenodo.25613873, 2026)",
+      "note": "Adapted from mott-winding-lean are BaseSolution.lean, Specification.lean, all 612 Winding/ modules (byte-for-byte identical), and 373 Mott/ modules (368 byte-for-byte identical, plus five generalized charge-decay modules Mott/Light.lean, Mott/Charge.lean, Mott/OpenDecay.lean, Mott/StiffDecay.lean, and Mott/ChargeDecay.lean paired with the new module Mott/Capped.lean to sharpen the temperature-independent strong-coupling threshold to g ≥ 10^19). This repository adds 1,765 new modules under Sweep/, Challenge.lean, Solution.lean, and scripts/geodesic.py proving fixed-temperature endpoint separation across a single coupling sweep, nonanalyticity at all three upper endpoints, the sharp 2v/log(9/7) exponential cycle-tail and winding cutoff via a kernel-checked 2,358-row cubic geodesic witness, exact evaluation of the g = 0 ideal Bose gas endpoint, uniform logarithmic-cutoff mass and full-measure normal exchange intervals, ordinary thermodynamic limits and variance/L^p concentration of cycle-length tails throughout the strong-coupling wedge, exact convergence P_{2,L} → θ²/2, finite-sample successor permutation limits θ^r/r!, weak convergence in ℓ^p (p > 1) to θ · PD(1), the uniform cycle-length law and logarithmic cycle counts, finite-volume current quadratic and Laplace bounds, exact growth exponents 1 and 2 for I_L and I2_L, localization of squared winding to macroscopic cycles, removal of logarithmic factors to establish O(L) upper bounds, and direct finite-box Cauchy comparison yielding the exact isotropic limit I_L/L → κ > 0, J_L/L → -κ, and the macroscopic winding-length profile κ max(1 - ρ/θ, 0)²."
+    },
+    {
+      "title": "Bose–Einstein Condensation, Superfluid Stiffness, and Optical Drude Weight in the Three-Dimensional Bose–Hubbard Model",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "paper",
+      "relationship": "adapts",
+      "id": "https://doi.org/10.5281/zenodo.25576090",
+      "location": "Companion Lean 4 formalization cubic-bose-hubbard-bec-lean (Zenodo 10.5281/zenodo.25576090, 2026)",
+      "note": "Adapted verbatim are the 20 BH/ modules through BH/Winding.lean, which supply the finite-volume weak-coupling superfluid stiffness lower bound Y_L ≥ 161/100 and the all-coupling diamagnetic upper bound Y_L ≤ 2 at unit filling on every cubic torus L ≥ 3, bridged into the labeled canonical path-integral representation in Sweep/Weak.lean."
+    },
+    {
+      "title": "Poisson–Dirichlet Cycles and Coupled Brownian Winding in Three-Dimensional Random Interchange",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "paper",
+      "relationship": "adapts",
+      "id": "https://doi.org/10.5281/zenodo.25667899",
+      "location": "Hexagon 2612.08653 (2026); companion Lean 4 formalization interchange-pd3-lean (Zenodo 10.5281/zenodo.25667899)",
+      "note": "Adapted from interchange-pd3-lean are 13 stick-breaking, descending-rank, finite-permutation moment, and continuous-function approximation modules (Sweep/PDSticks.lean, PDDescending.lean, PDShift.lean, PDStickMoment.lean, PDExpansion.lean, PDPermPieces.lean, PDDisjointMerge.lean, PDRootCount.lean, PDCycleCount.lean, PDMomentCount.lean, PDSimplex.lean, PDApproximate.lean, and the stick-process part of PDEwens.lean), decoupled from the random-interchange model and paired with new canonical Bose–Hubbard successor-law and ℓ^p convergence proofs in Sweep/PDLink.lean through Sweep/PDResult.lean."
+    },
+    {
+      "title": "Atomic Theory of the λ Transition in Helium",
+      "authors": [
+        {
+          "name": "R. P. Feynman"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.91.1291",
+      "location": "Physical Review 91, 1291–1301 (1953)",
+      "note": "Foundational path-integral permutation-cycle description of bosonic quantum matter. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Path-integral computation of superfluid densities",
+      "authors": [
+        {
+          "name": "E. L. Pollock"
+        },
+        {
+          "name": "D. M. Ceperley"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.36.8343",
+      "location": "Physical Review B 36, 8343–8352 (1987)",
+      "note": "Winding-number variance formula for equilibrium superfluid stiffness. Here the exact twist response and decomposition E[W_i²] = I_L + J_L = v L Y_L are proved directly in Sweep.response."
+    },
+    {
+      "title": "Boson localization and the superfluid-insulator transition",
+      "authors": [
+        {
+          "name": "Matthew P. A. Fisher"
+        },
+        {
+          "name": "Peter B. Weichman"
+        },
+        {
+          "name": "G. Grinstein"
+        },
+        {
+          "name": "Daniel S. Fisher"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.40.546",
+      "location": "Physical Review B 40, 546–570 (1989)",
+      "note": "Foundational phase diagram of the Bose–Hubbard model. No result from this paper is assumed."
+    },
+    {
+      "title": "Percolation transition in the Bose gas",
+      "authors": [
+        {
+          "name": "András Sütő"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0305-4470/26/18/031",
+      "location": "Journal of Physics A: Mathematical and General 26, 4689–4710 (1993)",
+      "note": "Background proof linking macroscopic permutation cycles to Bose–Einstein condensation in the ideal Bose gas. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Path integrals in the theory of condensed helium",
+      "authors": [
+        {
+          "name": "D. M. Ceperley"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.67.279",
+      "location": "Reviews of Modern Physics 67, 279–355 (1995)",
+      "note": "Background review of path-integral permutation cycles, winding numbers, and superfluidity. No result from this paper is assumed."
+    },
+    {
+      "title": "Percolation transition in the Bose gas: II",
+      "authors": [
+        {
+          "name": "András Sütő"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0305-4470/35/33/303",
+      "location": "Journal of Physics A: Mathematical and General 35, 6995–7002 (2002)",
+      "note": "Background equivalence of infinite permutation cycles and condensation in the ideal Bose gas. No result from this paper is assumed."
+    },
+    {
+      "title": "Relation between Feynman Cycles and Off-Diagonal Long-Range Order",
+      "authors": [
+        {
+          "name": "Daniel Ueltschi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.97.170601",
+      "location": "Physical Review Letters 97, 170601 (2006)",
+      "note": "Heuristic crystal discussion motivating the separation of macroscopic Feynman permutation cycles from off-diagonal long-range order and superfluidity. No result from this paper is assumed."
+    },
+    {
+      "title": "Phase diagram and thermodynamics of the three-dimensional Bose-Hubbard model",
+      "authors": [
+        {
+          "name": "Barbara Capogrosso-Sansone"
+        },
+        {
+          "name": "Nikolay V. Prokof'ev"
+        },
+        {
+          "name": "Boris V. Svistunov"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.75.134302",
+      "location": "Physical Review B 75, 134302 (2007)",
+      "note": "Quantum Monte Carlo phase diagram of the three-dimensional unit-filling Bose–Hubbard model locating the ground-state Mott tip near U_c/t ≈ 29.34. No numerical estimate from this paper is assumed."
+    },
+    {
+      "title": "Spatial Random Permutations and Poisson–Dirichlet Law of Cycle Lengths",
+      "authors": [
+        {
+          "name": "Volker Betz"
+        },
+        {
+          "name": "Daniel Ueltschi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1214/EJP.v16-901",
+      "location": "Electronic Journal of Probability 16, 1173–1192 (2011)",
+      "note": "Background context on Poisson–Dirichlet PD(1) cycle-length statistics in spatial random permutations. No result from this paper is assumed."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/mott-winding-lean/tree/dd73f1d12dbf092341e874f9b71236dbe1f1932c",
+      "relationship": "adapts",
+      "note": "Supplies the canonical path-integral, coexistence, and winding infrastructure (BaseSolution.lean, Specification.lean, 612 Winding/ modules, and 373 Mott/ modules, five of which are generalized alongside new Mott/Capped.lean)."
+    },
+    {
+      "id": "https://github.com/takkyu2/cubic-bose-hubbard-bec-lean/tree/7a1e0cbc6633c42036516b65c4211b0ca1f0aad2",
+      "relationship": "adapts",
+      "note": "Supplies the 20 BH/ modules proving the weak-coupling superfluid stiffness lower bound and all-coupling diamagnetic upper bound."
+    },
+    {
+      "id": "https://github.com/takkyu2/interchange-pd3-lean/tree/3f93fa01783f0bfb98e3999b8981066699f4f8f1",
+      "relationship": "adapts",
+      "note": "Supplies the 13 stick-breaking, descending-rank, permutation-moment, and continuous-approximation modules adapted in Sweep/PD*.lean."
+    },
+    {
+      "id": "https://github.com/takkyu2/mott-cycles-3d-lean/tree/6fdd5b723a6f2a2f15a1ea8d6d18314da8f6f30f",
+      "relationship": "related",
+      "note": "Earlier companion formalization of macroscopic permutation cycles without condensation or superfluidity along variable-temperature Mott scaling trajectories."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.quant-gas",
+      "cond-mat.stat-mech"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B41"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "Lean 4.36.0, Mathlib v4.36.0, Lake Comparator, and con-ron (--jobs=2 --verified) on x86_64 Linux.",
+        "prompting_notes": "Under author-defined research problems, specifications, and verification standards, OpenAI Codex developed the 1,765 new Sweep/ proof modules, Mott/Capped.lean, generalized charge-decay bounds, the 2,358-row geodesic transfer witness generator, and the verification suite."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All 39 comparison targets in Challenge.lean and Solution.lean are proved without sorry placeholders and depend exclusively on propext, Classical.choice, and Quot.sound. Every thermodynamic limit first fixes (v, g) and sends all integer side lengths L → ∞; iterated infinite-cycle fractions send the length cutoff k → ∞ only afterward, while moving cutoffs are quantified separately. Four additional synthesis theorems (Sweep.single_sweep, Sweep.full_result, Sweep.full_cooling, and Sweep.winding_profile) are proved inside Solution's verified dependency closure (consumed by Sweep.cooling and Sweep.winding_limit) and audited in docs/verification/axioms.log, though they are not registered as separate targets in comparator.json. Uniqueness of transition boundaries, exclusion of re-entrance, exact location of the first loss of stiffness from g = 0, specific moderate-temperature transitions (such as v = 4), and conditioning individual winding on exact integer cycle lengths remain open.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Sweep.canonical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.response",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.exchange_mass",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.weak_phase",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.strong_phase",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.logarithmic",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.three_phases",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.individual_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.finite_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.short_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.opposite_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.fixed_temperature",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.normal_intervals",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.common_mass",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.logarithmic_mass",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.cooling",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.ideal_endpoint",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.macroscopic_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.winding_probability",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.ordinary_mass",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.moving_cutoff",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.strong_concentration",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.moving_concentration",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.pair_half_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.pair_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.successor_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.ranked_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.ordinary_separation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.leg_moment",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.subballistic_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.cycle_length_law",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.nonanalytic_edges",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.current_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.current_laplace",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.winding_exponent",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.winding_square",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.winding_localization",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.winding_linear",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Sweep.winding_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "All physical lattice theorems use side lengths L ≥ 3 (and L ≥ 19 for the sharp 2v/log(9/7) winding-decay branch in Sweep.logarithmic), where nearest-neighbor torus bonds are free of double-counting; Sweep.canonical, Sweep.leg_moment, and Sweep.current_bound (with [NeZero L]) are stated uniformly over smaller L as well. In Lean, Sweep.pair divides by L³(L³ - 1) (totalizing to 0 at L = 0, 1 while giving the exact distinct-pair probability for all L ≥ 2), Sweep.free uses Real.log (twistZ ...).re (whose argument is strictly positive near φ = 0 and matches the real-valued twisted partition function, with two-sided derivatives proved in Sweep.response), and PD3.pack totalizes non-ℓ^p sequences to 0 while Sweep.ranked_limit separately proves ℓ^p membership for every finite permutation and every stick sample u, together with integrability inside RankLimit (every continuous function on ℓ^p is bounded on the compact simplex of nonincreasing nonnegative sequences of sum ≤ 1 for p > 1). Endpoints compare suprema of positive sets (both using limsup/liminf and restricting to positive ordinary thermodynamic limits via positiveLimit and ordinaryCycles); no claim is made about uniqueness of transition points, exclusion of re-entrance, or the first loss of positivity moving up from g = 0. Throughout the common strong-exchange interval G ≤ g ≤ 2v/σ, the side-length thresholds in eventual winding bounds may depend on the fixed point (v, g) (uniformity over compact exchange intervals [2v/B, 2v/S] is separated into Sweep.normal_intervals and Sweep.winding_probability, and uniform lower bounds on T_{L²,L} and T_{⌊V/d⌋,L} are separated into Sweep.common_mass and Sweep.logarithmic_mass). Four additional synthesis theorems (Sweep.single_sweep, Sweep.full_result, Sweep.full_cooling, and Sweep.winding_profile) are proved inside Solution's dependency closure and audited in docs/verification/axioms.log, while comparator.json registers the 39 theorems in Challenge.lean and Solution.lean. Conditioning individual winding on exact prescribed integer cycle lengths lies outside the verified results."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Statements were audited directly against the Lean code in Challenge.lean, Solution.lean, and the Sweep/ modules. Independent challenge isolation, all 2,774 solution modules, axiom reports for all 39 registered targets plus 4 auxiliary synthesis theorems, and dual-kernel verification (Lean 4.36.0 default kernel and con-ron --jobs=2 --verified) were checked on x86_64 Linux."
+  },
+  "alignment": {
+    "targets": [
+      "Sweep.canonical",
+      "Sweep.response",
+      "Sweep.exchange_mass",
+      "Sweep.weak_phase",
+      "Sweep.strong_phase",
+      "Sweep.logarithmic",
+      "Sweep.three_phases",
+      "Sweep.individual_winding",
+      "Sweep.finite_cycles",
+      "Sweep.short_winding",
+      "Sweep.opposite_winding",
+      "Sweep.fixed_temperature",
+      "Sweep.normal_intervals",
+      "Sweep.common_mass",
+      "Sweep.logarithmic_mass",
+      "Sweep.cooling",
+      "Sweep.ideal_endpoint",
+      "Sweep.macroscopic_winding",
+      "Sweep.winding_probability",
+      "Sweep.ordinary_mass",
+      "Sweep.moving_cutoff",
+      "Sweep.strong_concentration",
+      "Sweep.moving_concentration",
+      "Sweep.pair_half_bound",
+      "Sweep.pair_limit",
+      "Sweep.successor_limit",
+      "Sweep.ranked_limit",
+      "Sweep.ordinary_separation",
+      "Sweep.leg_moment",
+      "Sweep.subballistic_winding",
+      "Sweep.cycle_length_law",
+      "Sweep.nonanalytic_edges",
+      "Sweep.current_bound",
+      "Sweep.current_laplace",
+      "Sweep.winding_exponent",
+      "Sweep.winding_square",
+      "Sweep.winding_localization",
+      "Sweep.winding_linear",
+      "Sweep.winding_limit"
+    ]
+  }
+}

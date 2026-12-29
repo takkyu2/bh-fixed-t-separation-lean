@@ -1,0 +1,10 @@
+{
+  "challenge_bytes": 34339,
+  "challenge_lines": 640,
+  "files": 2775,
+  "lean_sha256": "03cd4f3875e21e45d2268f968b995fe4b00b41986e7cf7dccfee939a427c7308",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "max_lines": 4143,
+  "solution_holes": 0
+}
